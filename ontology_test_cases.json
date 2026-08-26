@@ -1,0 +1,415 @@
+{
+  "metadata": {
+    "datasets": {
+      "Physics_dataset_no_image.csv": 1356,
+      "Physics_dataset_with_image.csv": 3605
+    },
+    "coverage": "one nominal test per executable axiom"
+  },
+  "test_cases": [
+    {
+      "axiom_id": "AX_001",
+      "knowledge_id": "dinh_luat_coulomb",
+      "axiom_name": "Định luật Coulomb",
+      "inputs": {
+        "q1": 2e-06,
+        "q2": -3e-06,
+        "r": 0.05
+      },
+      "expected_output": {
+        "quantity": "F",
+        "value": 21.6,
+        "unit": "N"
+      }
+    },
+    {
+      "axiom_id": "AX_002",
+      "knowledge_id": "cuong_do_dien_truong_dien_tich_diem",
+      "axiom_name": "Cường độ điện trường của điện tích điểm",
+      "inputs": {
+        "q": 5e-06,
+        "r": 0.1
+      },
+      "expected_output": {
+        "quantity": "E",
+        "value": 4500000.0,
+        "unit": "V/m"
+      }
+    },
+    {
+      "axiom_id": "AX_003",
+      "knowledge_id": "lien_he_luc_dien_va_cuong_do_dien_truong",
+      "axiom_name": "Liên hệ giữa lực điện và cường độ điện trường",
+      "inputs": {
+        "q": -2e-06,
+        "E": 50000.0
+      },
+      "expected_output": {
+        "quantity": "F",
+        "value": 0.1,
+        "unit": "N"
+      }
+    },
+    {
+      "axiom_id": "AX_004",
+      "knowledge_id": "dien_truong_truc_dia_tron",
+      "axiom_name": "Điện trường trên trục đĩa tròn tích điện",
+      "inputs": {
+        "sigma": 1.77e-06,
+        "z": 0.1,
+        "R": 0.1
+      },
+      "expected_output": {
+        "quantity": "Ez",
+        "value": 29289.321881345248,
+        "unit": "V/m"
+      }
+    },
+    {
+      "axiom_id": "AX_005",
+      "knowledge_id": "dinh_nghia_dien_dung",
+      "axiom_name": "Định nghĩa điện dung",
+      "inputs": {
+        "C": 2e-06,
+        "U": 12
+      },
+      "expected_output": {
+        "quantity": "Q",
+        "value": 2.4e-05,
+        "unit": "C"
+      }
+    },
+    {
+      "axiom_id": "AX_006",
+      "knowledge_id": "dien_dung_tu_dien_phang",
+      "axiom_name": "Điện dung của tụ điện phẳng",
+      "inputs": {
+        "epsilon": 1,
+        "S": 0.02,
+        "d": 0.005
+      },
+      "expected_output": {
+        "quantity": "C",
+        "value": 3.54e-11,
+        "unit": "F"
+      }
+    },
+    {
+      "axiom_id": "AX_007",
+      "knowledge_id": "nang_luong_dien_truong_tu_dien",
+      "axiom_name": "Năng lượng điện trường trong tụ",
+      "inputs": {
+        "C": 1e-05,
+        "U": 100
+      },
+      "expected_output": {
+        "quantity": "W",
+        "value": 0.05,
+        "unit": "J"
+      }
+    },
+    {
+      "axiom_id": "AX_008",
+      "knowledge_id": "lien_he_hieu_dien_the_va_dien_truong_deu",
+      "axiom_name": "Liên hệ hiệu điện thế và điện trường đều",
+      "inputs": {
+        "E": 2000,
+        "d": 0.05
+      },
+      "expected_output": {
+        "quantity": "U",
+        "value": 100,
+        "unit": "V"
+      }
+    },
+    {
+      "axiom_id": "AX_009",
+      "knowledge_id": "cam_ung_tu_ong_day",
+      "axiom_name": "Cảm ứng từ trong lòng ống dây",
+      "inputs": {
+        "N": 1000,
+        "l": 0.5,
+        "I": 2
+      },
+      "expected_output": {
+        "quantity": "B",
+        "value": 0.005026548245743669,
+        "unit": "T"
+      }
+    },
+    {
+      "axiom_id": "AX_010",
+      "knowledge_id": "do_tu_cam_ong_day",
+      "axiom_name": "Độ tự cảm của ống dây",
+      "inputs": {
+        "N": 500,
+        "S": 0.001,
+        "l": 0.2
+      },
+      "expected_output": {
+        "quantity": "L",
+        "value": 0.0015707963267948967,
+        "unit": "H"
+      }
+    },
+    {
+      "axiom_id": "AX_011",
+      "knowledge_id": "nang_luong_tu_truong_cuon_cam",
+      "axiom_name": "Năng lượng từ trường cuộn cảm",
+      "inputs": {
+        "L": 0.05,
+        "I": 4
+      },
+      "expected_output": {
+        "quantity": "W",
+        "value": 0.4,
+        "unit": "J"
+      }
+    },
+    {
+      "axiom_id": "AX_012",
+      "knowledge_id": "mat_do_nang_luong_tu_truong",
+      "axiom_name": "Mật độ năng lượng từ trường",
+      "inputs": {
+        "B": 0.1
+      },
+      "expected_output": {
+        "quantity": "w",
+        "value": 3978.873577297384,
+        "unit": "J/m^3"
+      }
+    },
+    {
+      "axiom_id": "AX_013",
+      "knowledge_id": "dieu_kien_cong_huong_dien_rlc",
+      "axiom_name": "Điều kiện cộng hưởng điện RLC",
+      "inputs": {
+        "L": 0.1,
+        "C": 1e-06
+      },
+      "expected_output": {
+        "quantity": "f",
+        "value": 503.2921210448704,
+        "unit": "Hz"
+      }
+    },
+    {
+      "axiom_id": "AX_014",
+      "knowledge_id": "sai_so_dung_cu_do",
+      "axiom_name": "Sai số dụng cụ đo",
+      "inputs": {
+        "DCNN": 2
+      },
+      "expected_output": {
+        "quantity": "Delta",
+        "value": 1,
+        "unit": "same-as-input"
+      }
+    },
+    {
+      "axiom_id": "AX_015",
+      "knowledge_id": "sai_so_tuong_doi",
+      "axiom_name": "Sai số tương đối",
+      "inputs": {
+        "Delta": 0.2,
+        "x_mean": 10
+      },
+      "expected_output": {
+        "quantity": "delta",
+        "value": 2,
+        "unit": "%"
+      }
+    },
+    {
+      "axiom_id": "AX_016",
+      "knowledge_id": "lan_truyen_sai_so_nhan_chia",
+      "axiom_name": "Lan truyền sai số trong phép nhân/chia",
+      "inputs": {
+        "Delta_x": 0.1,
+        "x": 10,
+        "Delta_y": 0.2,
+        "y": 20
+      },
+      "expected_output": {
+        "quantity": "relative_error",
+        "value": 0.02,
+        "unit": "1"
+      }
+    },
+    {
+      "axiom_id": "AX_017",
+      "knowledge_id": "lan_truyen_sai_so_cong_tru",
+      "axiom_name": "Lan truyền sai số trong phép cộng/trừ",
+      "inputs": {
+        "Delta_x": 0.1,
+        "Delta_y": 0.2
+      },
+      "expected_output": {
+        "quantity": "Delta_z",
+        "value": 0.3,
+        "unit": "same-as-input"
+      }
+    },
+    {
+      "axiom_id": "AX_018",
+      "knowledge_id": "gia_tri_trung_binh_so_hoc",
+      "axiom_name": "Giá trị trung bình số học",
+      "inputs": {
+        "x_i": [
+          2,
+          4,
+          6
+        ]
+      },
+      "expected_output": {
+        "quantity": "x_mean",
+        "value": 4,
+        "unit": "same-as-input"
+      }
+    },
+    {
+      "axiom_id": "AX_019",
+      "knowledge_id": "gia_toc_dien_tich_trong_dien_truong",
+      "axiom_name": "Gia tốc điện tích trong điện trường",
+      "inputs": {
+        "q": 2e-06,
+        "E": 3000,
+        "m": 0.002
+      },
+      "expected_output": {
+        "quantity": "a",
+        "value": 3,
+        "unit": "m/s^2"
+      }
+    },
+    {
+      "axiom_id": "AX_020",
+      "knowledge_id": "phuong_trinh_chuyen_dong_bien_doi_deu",
+      "axiom_name": "Phương trình chuyển động biến đổi đều",
+      "inputs": {
+        "v0": 10,
+        "a": 2,
+        "s": 24
+      },
+      "expected_output": {
+        "quantity": "v",
+        "value": 14,
+        "unit": "m/s"
+      }
+    },
+    {
+      "axiom_id": "AX_021",
+      "knowledge_id": "can_bang_dien_tich_trong_dien_truong_va_trong_truong",
+      "axiom_name": "Cân bằng của điện tích trong điện trường và trọng trường",
+      "inputs": {
+        "m": 0.002,
+        "E": 1961.33
+      },
+      "expected_output": {
+        "quantity": "q_abs",
+        "value": 1e-05,
+        "unit": "C"
+      }
+    },
+    {
+      "axiom_id": "AX_022",
+      "knowledge_id": "lech_con_lac_tich_dien_trong_dien_truong",
+      "axiom_name": "Sự lệch của con lắc tích điện trong điện trường",
+      "inputs": {
+        "q": 1e-06,
+        "E": 9806.65,
+        "m": 0.001
+      },
+      "expected_output": {
+        "quantity": "alpha",
+        "value": 0.7853981633974483,
+        "unit": "rad"
+      }
+    },
+    {
+      "axiom_id": "AX_023",
+      "knowledge_id": "dinh_luat_ohm",
+      "axiom_name": "Định luật Ohm",
+      "inputs": {
+        "U": 12,
+        "R": 100
+      },
+      "expected_output": {
+        "quantity": "I",
+        "value": 0.12,
+        "unit": "A"
+      }
+    },
+    {
+      "axiom_id": "AX_024",
+      "knowledge_id": "cong_suat_dien",
+      "axiom_name": "Công suất điện",
+      "inputs": {
+        "U": 220,
+        "I": 5
+      },
+      "expected_output": {
+        "quantity": "P",
+        "value": 1100,
+        "unit": "W"
+      }
+    },
+    {
+      "axiom_id": "AX_025",
+      "knowledge_id": "nguyen_ly_chong_chat",
+      "axiom_name": "Nguyên lý chồng chất lực và điện trường",
+      "inputs": {
+        "F13_vector": 3,
+        "F23_vector": 4
+      },
+      "expected_output": {
+        "quantity": "F3_vector",
+        "value": 7,
+        "unit": "N"
+      }
+    },
+    {
+      "axiom_id": "AX_026",
+      "knowledge_id": "doi_don_vi",
+      "axiom_name": "Đổi đơn vị",
+      "inputs": {
+        "x_raw": 5,
+        "scale_factor": 0.01
+      },
+      "expected_output": {
+        "quantity": "x_converted",
+        "value": 0.05,
+        "unit": "SI"
+      }
+    },
+    {
+      "axiom_id": "AX_027",
+      "knowledge_id": "vi_tri_cac_dien_tich_thang_hang",
+      "axiom_name": "Vị trí các điện tích thẳng hàng",
+      "inputs": {
+        "r13": 0.2,
+        "r23": 0.3
+      },
+      "expected_output": {
+        "quantity": "r12",
+        "value": 0.5,
+        "unit": "m"
+      }
+    },
+    {
+      "axiom_id": "AX_028",
+      "knowledge_id": "chong_chat_vecto_cung_phuong",
+      "axiom_name": "Chồng chất vectơ cùng phương",
+      "inputs": {
+        "A": 7,
+        "B": 2,
+        "direction": -1
+      },
+      "expected_output": {
+        "quantity": "R",
+        "value": 5,
+        "unit": "same-as-input"
+      }
+    }
+  ]
+}

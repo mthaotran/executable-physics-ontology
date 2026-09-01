@@ -1,0 +1,346 @@
+version: 1.0
+ontology: Executable Physics Ontology
+
+rules:
+  - id: EST-001
+    name: Coulomb law
+    domain: electrostatics
+    premises:
+      - charge
+      - distance
+    formula: F = k * |q1 q2| / r^2
+    outputs:
+      - electrostatic_force
+    validation:
+      - inverse_square_relation
+
+  - id: EST-002
+    name: Electric field of point charge
+    domain: electrostatics
+    premises:
+      - charge
+      - distance
+    formula: E = k * |q| / r^2
+    outputs:
+      - electric_field_strength
+
+  - id: EST-003
+    name: Electric potential difference
+    domain: electrostatics
+    premises:
+      - work
+      - charge
+    formula: U = A / q
+    outputs:
+      - voltage
+
+  - id: CAP-001
+    name: Capacitance definition
+    domain: electrostatics
+    premises:
+      - charge
+      - voltage
+    formula: C = Q / U
+    outputs:
+      - capacitance
+
+  - id: CAP-002
+    name: Capacitor series
+    domain: electrostatics
+    premises:
+      - capacitors_in_series
+    formula: 1/C_total = sum(1/C_i)
+    outputs:
+      - equivalent_capacitance
+
+  - id: CAP-003
+    name: Capacitor parallel
+    domain: electrostatics
+    premises:
+      - capacitors_in_parallel
+    formula: C_total = sum(C_i)
+    outputs:
+      - equivalent_capacitance
+
+  - id: OHM-001
+    name: Ohm law
+    domain: dc_circuit
+    premises:
+      - voltage
+      - current
+      - resistance
+    formula: U = I * R
+    outputs:
+      - voltage
+      - current
+      - resistance
+    validation:
+      - unit_consistency
+      - dimension_consistency
+
+  - id: SER-001
+    name: Series resistance
+    domain: dc_circuit
+    premises:
+      - resistors_in_series
+    formula: R_total = sum(R_i)
+    outputs:
+      - equivalent_resistance
+    validation:
+      - topology_required
+
+  - id: PAR-001
+    name: Parallel resistance
+    domain: dc_circuit
+    premises:
+      - resistors_in_parallel
+    formula: 1 / R_total = sum(1 / R_i)
+    outputs:
+      - equivalent_resistance
+    validation:
+      - same_terminal_pair
+
+  - id: KCL-001
+    name: Kirchhoff current law
+    domain: circuit_topology
+    premises:
+      - electrical_node
+    formula: sum(I_in) = sum(I_out)
+    outputs:
+      - branch_current
+    validation:
+      - valid_node
+
+  - id: KVL-001
+    name: Kirchhoff voltage law
+    domain: circuit_topology
+    premises:
+      - closed_loop
+    formula: sum(U_i) = 0
+    outputs:
+      - loop_equations
+    validation:
+      - closed_circuit
+
+  - id: PWR-001
+    name: Electric power
+    domain: dc_circuit
+    premises:
+      - voltage
+      - current
+    formula: P = U * I
+    outputs:
+      - power
+
+  - id: JOU-001
+    name: Joule-Lenz law
+    domain: dc_circuit
+    premises:
+      - current
+      - resistance
+      - time
+    formula: Q = I^2 * R * t
+    outputs:
+      - heat
+
+  - id: MAG-001
+    name: Magnetic force on current-carrying conductor
+    domain: magnetism
+    premises:
+      - current
+      - magnetic_field
+      - conductor_length
+    formula: F = B * I * l * sin(theta)
+    outputs:
+      - magnetic_force
+
+  - id: MAG-002
+    name: Magnetic field of long straight wire
+    domain: magnetism
+    premises:
+      - current
+      - distance
+    formula: B = mu0 * I / (2 * pi * r)
+    outputs:
+      - magnetic_field
+
+  - id: MAG-003
+    name: Ampere circuital law
+    domain: magnetism
+    premises:
+      - closed_path
+      - current_enclosed
+    formula: integral(B dl) = mu0 * I_enclosed
+    outputs:
+      - magnetic_field
+
+  - id: FAR-001
+    name: Faraday law
+    domain: electromagnetic_induction
+    premises:
+      - magnetic_flux_change
+      - time_interval
+    formula: epsilon = - dPhi/dt
+    outputs:
+      - induced_emf
+
+  - id: IND-002
+    name: Lenz law
+    domain: electromagnetic_induction
+    premises:
+      - induced_emf
+      - magnetic_flux_change
+    formula: induced_current opposes flux_change
+    outputs:
+      - induced_current_direction
+
+  - id: IND-003
+    name: Self induction
+    domain: electromagnetic_induction
+    premises:
+      - current_change
+      - inductance
+    formula: epsilon = -L * dI/dt
+    outputs:
+      - self_induced_emf
+
+  - id: IND-004
+    name: Mutual induction
+    domain: electromagnetic_induction
+    premises:
+      - primary_current_change
+      - mutual_inductance
+    formula: epsilon2 = -M * dI1/dt
+    outputs:
+      - mutual_induced_emf
+
+  - id: TRF-001
+    name: Transformer voltage ratio
+    domain: electromagnetic_induction
+    premises:
+      - turns_ratio
+    formula: U1/U2 = N1/N2
+    outputs:
+      - secondary_voltage
+
+  - id: LOR-001
+    name: Lorentz force
+    domain: magnetism
+    premises:
+      - charge
+      - magnetic_field
+      - velocity
+    formula: F = q * v x B
+    outputs:
+      - magnetic_force
+
+  - id: ACR-001
+    name: RMS current and voltage
+    domain: ac_circuit
+    premises:
+      - sinusoidal_quantity
+    formula: X_rms = X_0 / sqrt(2)
+    outputs:
+      - effective_quantity
+
+  - id: AC-001
+    name: RMS voltage
+    domain: ac_circuit
+    premises:
+      - sinusoidal_voltage
+    formula: U_rms = U_0 / sqrt(2)
+    outputs:
+      - effective_voltage
+
+  - id: AC-002
+    name: AC impedance
+    domain: ac_circuit
+    premises:
+      - resistance
+      - reactance
+    formula: Z = sqrt(R^2 + X^2)
+    outputs:
+      - impedance
+
+  - id: AC-003
+    name: Resonance frequency
+    domain: ac_circuit
+    premises:
+      - inductance
+      - capacitance
+    formula: f0 = 1 / (2 * pi * sqrt(L * C))
+    outputs:
+      - resonance_frequency
+
+  - id: WAV-001
+    name: Electromagnetic wave relation
+    domain: electromagnetic_waves
+    premises:
+      - frequency
+      - wavelength
+    formula: c = lambda * f
+    outputs:
+      - wave_speed
+
+  - id: OHM-002
+    name: Ohm law for full circuit
+    domain: dc_circuit
+    premises:
+      - emf
+      - resistance
+      - internal_resistance
+    formula: I = E / (R + r)
+    outputs:
+      - current
+
+  - id: MAG-004
+    name: Magnetic field of circular coil
+    domain: magnetism
+    premises:
+      - current
+      - radius
+      - number_of_turns
+    formula: B = 2 * pi * 10^-7 * N * I / R
+    outputs:
+      - magnetic_field
+
+  - id: MAG-005
+    name: Magnetic field of solenoid
+    domain: magnetism
+    premises:
+      - current
+      - length
+      - number_of_turns
+    formula: B = 4 * pi * 10^-7 * N * I / L
+    outputs:
+      - magnetic_field
+
+  - id: AC-004
+    name: Power Factor
+    domain: ac_circuit
+    premises:
+      - resistance
+      - impedance
+    formula: cos_phi = R / Z
+    outputs:
+      - power_factor
+
+  - id: LCO-001
+    name: LC Thomson period
+    domain: lc_oscillators
+    premises:
+      - inductance
+      - capacitance
+    formula: T = 2 * pi * sqrt(L * C)
+    outputs:
+      - period
+
+  - id: LCO-002
+    name: LC Angular frequency
+    domain: lc_oscillators
+    premises:
+      - inductance
+      - capacitance
+    formula: omega = 1 / sqrt(L * C)
+    outputs:
+      - angular_frequency

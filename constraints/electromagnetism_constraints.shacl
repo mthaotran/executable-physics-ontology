@@ -1,0 +1,63 @@
+@prefix : <https://example.org/executable-physics-ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:CircuitElementShape a sh:NodeShape ;
+  sh:targetClass :CircuitElement ;
+  sh:property [
+    sh:path :hasTerminal ;
+    sh:maxCount 2 ;
+  ] .
+
+:BatteryShape a sh:NodeShape ;
+  sh:targetClass :Battery ;
+  sh:property [
+    sh:path :hasTerminal ;
+    sh:maxCount 2 ;
+  ] .
+
+:WireShape a sh:NodeShape ;
+  sh:targetClass :Wire ;
+  sh:property [
+    sh:path :hasTerminal ;
+    sh:maxCount 2 ;
+  ] .
+
+:PhysicalQuantityShape a sh:NodeShape ;
+  sh:targetClass :PhysicalQuantity ;
+  sh:property [
+    sh:path :numericValue ;
+    sh:datatype xsd:decimal ;
+  ] ;
+  sh:property [
+    sh:path :unit ;
+    sh:datatype xsd:string ;
+  ] ;
+  sh:property [
+    sh:path :dimension ;
+    sh:datatype xsd:string ;
+  ] .
+
+:MeasurementDeviceShape a sh:NodeShape ;
+  sh:targetClass :MeasurementDevice ;
+  sh:property [
+    sh:path :measuresQuantity ;
+    sh:maxCount 1 ;
+  ] .
+
+:ProblemShape a sh:NodeShape ;
+  sh:targetClass :PhysicsProblem ;
+  sh:property [
+    sh:path :supportedBy ;
+    sh:minCount 1 ;
+  ] .
+
+:EvidenceEntityShape a sh:NodeShape ;
+  sh:targetClass :EvidenceEntity ;
+  sh:property [
+    sh:path :confidenceScore ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive 0 ;
+    sh:maxInclusive 1 ;
+  ] .
+

@@ -1,0 +1,251 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "ex": "https://example.org/executable-physics-ontology#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "PhysicsEntity": "ex:PhysicsEntity",
+    "ElectromagneticSystem": "ex:ElectromagneticSystem",
+    "ElectrostaticSystem": "ex:ElectrostaticSystem",
+    "DCCircuitSystem": "ex:DCCircuitSystem",
+    "MagneticSystem": "ex:MagneticSystem",
+    "ElectromagneticInductionSystem": "ex:ElectromagneticInductionSystem",
+    "ACCircuitSystem": "ex:ACCircuitSystem",
+    "ElectromagneticWaveSystem": "ex:ElectromagneticWaveSystem",
+    "CircuitElement": "ex:CircuitElement",
+    "PassiveComponent": "ex:PassiveComponent",
+    "ActiveComponent": "ex:ActiveComponent",
+    "MeasurementDevice": "ex:MeasurementDevice",
+    "Material": "ex:Material",
+    "Conductor": "ex:Conductor",
+    "Insulator": "ex:Insulator",
+    "Semiconductor": "ex:Semiconductor",
+    "FerromagneticMaterial": "ex:FerromagneticMaterial",
+    "Resistor": "ex:Resistor",
+    "Bulb": "ex:Bulb",
+    "Capacitor": "ex:Capacitor",
+    "Inductor": "ex:Inductor",
+    "Battery": "ex:Battery",
+    "Wire": "ex:Wire",
+    "Fuse": "ex:Fuse",
+    "Rheostat": "ex:Rheostat",
+    "Potentiometer": "ex:Potentiometer",
+    "Diode": "ex:Diode",
+    "LED": "ex:LED",
+    "LDR": "ex:LDR",
+    "Thermistor": "ex:Thermistor",
+    "Ammeter": "ex:Ammeter",
+    "Voltmeter": "ex:Voltmeter",
+    "Galvanometer": "ex:Galvanometer",
+    "Coil": "ex:Coil",
+    "Solenoid": "ex:Solenoid",
+    "Magnet": "ex:Magnet",
+    "PermanentMagnet": "ex:PermanentMagnet",
+    "Electromagnet": "ex:Electromagnet",
+    "IronCore": "ex:IronCore",
+    "Transformer": "ex:Transformer",
+    "Generator": "ex:Generator",
+    "Motor": "ex:Motor",
+    "Terminal": "ex:Terminal",
+    "ElectricalNode": "ex:ElectricalNode",
+    "Junction": "ex:Junction",
+    "Crossing": "ex:Crossing",
+    "Branch": "ex:Branch",
+    "SeriesBranch": "ex:SeriesBranch",
+    "ParallelBranch": "ex:ParallelBranch",
+    "Loop": "ex:Loop",
+    "ConductingPath": "ex:ConductingPath",
+    "OpenCircuit": "ex:OpenCircuit",
+    "ClosedCircuit": "ex:ClosedCircuit",
+    "Voltage": "ex:Voltage",
+    "ElectricPotential": "ex:ElectricPotential",
+    "PotentialDifference": "ex:PotentialDifference",
+    "Force": "ex:Force",
+    "ElectrostaticForce": "ex:ElectrostaticForce",
+    "MagneticForce": "ex:MagneticForce",
+    "Work": "ex:Work",
+    "Heat": "ex:Heat",
+    "Distance": "ex:Distance",
+    "Length": "ex:Length",
+    "Time": "ex:Time",
+    "Velocity": "ex:Velocity",
+    "Current": "ex:Current",
+    "CurrentDensity": "ex:CurrentDensity",
+    "DriftVelocity": "ex:DriftVelocity",
+    "Resistance": "ex:Resistance",
+    "Resistivity": "ex:Resistivity",
+    "Conductivity": "ex:Conductivity",
+    "Power": "ex:Power",
+    "Charge": "ex:Charge",
+    "ElectricField": "ex:ElectricField",
+    "ElectricFieldStrength": "ex:ElectricFieldStrength",
+    "ElectricFlux": "ex:ElectricFlux",
+    "Capacitance": "ex:Capacitance",
+    "Permittivity": "ex:Permittivity",
+    "MagneticField": "ex:MagneticField",
+    "MagneticFieldStrength": "ex:MagneticFieldStrength",
+    "MagneticFluxDensity": "ex:MagneticFluxDensity",
+    "MagneticFlux": "ex:MagneticFlux",
+    "MagneticPermeability": "ex:MagneticPermeability",
+    "Inductance": "ex:Inductance",
+    "Reactance": "ex:Reactance",
+    "Impedance": "ex:Impedance",
+    "EMF": "ex:EMF",
+    "InducedEMF": "ex:InducedEMF",
+    "Frequency": "ex:Frequency",
+    "Period": "ex:Period",
+    "Wavelength": "ex:Wavelength",
+    "WaveSpeed": "ex:WaveSpeed",
+    "Phase": "ex:Phase",
+    "PhaseAngle": "ex:PhaseAngle",
+    "hasTerminal": {
+      "@id": "ex:hasTerminal",
+      "@type": "@id"
+    },
+    "connectedToNode": {
+      "@id": "ex:connectedToNode",
+      "@type": "@id"
+    },
+    "inSeriesWith": {
+      "@id": "ex:inSeriesWith",
+      "@type": "@id"
+    },
+    "inParallelWith": {
+      "@id": "ex:inParallelWith",
+      "@type": "@id"
+    },
+    "hasCharge": {
+      "@id": "ex:hasCharge",
+      "@type": "@id"
+    },
+    "hasPotentialDifference": {
+      "@id": "ex:hasPotentialDifference",
+      "@type": "@id"
+    },
+    "hasCurrent": {
+      "@id": "ex:hasCurrent",
+      "@type": "@id"
+    },
+    "hasResistance": {
+      "@id": "ex:hasResistance",
+      "@type": "@id"
+    },
+    "hasCapacitance": {
+      "@id": "ex:hasCapacitance",
+      "@type": "@id"
+    },
+    "hasInductance": {
+      "@id": "ex:hasInductance",
+      "@type": "@id"
+    },
+    "hasElectricField": {
+      "@id": "ex:hasElectricField",
+      "@type": "@id"
+    },
+    "hasMagneticField": {
+      "@id": "ex:hasMagneticField",
+      "@type": "@id"
+    },
+    "hasMagneticFlux": {
+      "@id": "ex:hasMagneticFlux",
+      "@type": "@id"
+    },
+    "hasFrequency": {
+      "@id": "ex:hasFrequency",
+      "@type": "@id"
+    },
+    "hasPeriod": {
+      "@id": "ex:hasPeriod",
+      "@type": "@id"
+    },
+    "hasImpedance": {
+      "@id": "ex:hasImpedance",
+      "@type": "@id"
+    },
+    "hasReactance": {
+      "@id": "ex:hasReactance",
+      "@type": "@id"
+    },
+    "hasMedium": {
+      "@id": "ex:hasMedium",
+      "@type": "@id"
+    },
+    "hasCore": {
+      "@id": "ex:hasCore",
+      "@type": "@id"
+    },
+    "coupledTo": {
+      "@id": "ex:coupledTo",
+      "@type": "@id"
+    },
+    "induces": {
+      "@id": "ex:induces",
+      "@type": "@id"
+    },
+    "generates": {
+      "@id": "ex:generates",
+      "@type": "@id"
+    },
+    "transformsTo": {
+      "@id": "ex:transformsTo",
+      "@type": "@id"
+    },
+    "measuresField": {
+      "@id": "ex:measuresField",
+      "@type": "@id"
+    },
+    "operatesOn": {
+      "@id": "ex:operatesOn",
+      "@type": "@id"
+    },
+    "requiresCircuitState": {
+      "@id": "ex:requiresCircuitState",
+      "@type": "@id"
+    },
+    "belongsToBranch": {
+      "@id": "ex:belongsToBranch",
+      "@type": "@id"
+    },
+    "belongsToLoop": {
+      "@id": "ex:belongsToLoop",
+      "@type": "@id"
+    },
+    "measuresQuantity": {
+      "@id": "ex:measuresQuantity",
+      "@type": "@id"
+    },
+    "canonicalLabel": "ex:canonicalLabel",
+    "symbol": "ex:symbol",
+    "numericValue": {
+      "@id": "ex:numericValue",
+      "@type": "xsd:decimal"
+    },
+    "unit": "ex:unit",
+    "siValue": {
+      "@id": "ex:siValue",
+      "@type": "xsd:decimal"
+    },
+    "siUnit": "ex:siUnit",
+    "confidenceScore": {
+      "@id": "ex:confidenceScore",
+      "@type": "xsd:decimal"
+    },
+    "dimension": "ex:dimension",
+    "state": "ex:state",
+    "ruleId": "ex:ruleId",
+    "direction": "ex:direction",
+    "polarity": "ex:polarity",
+    "phaseAngle": {
+      "@id": "ex:phaseAngle",
+      "@type": "xsd:decimal"
+    },
+    "materialType": "ex:materialType",
+    "coreType": "ex:coreType",
+    "NumberOfTurns": "ex:NumberOfTurns",
+    "PowerFactor": "ex:PowerFactor",
+    "LCOscillatorCircuit": "ex:LCOscillatorCircuit",
+    "InternalResistance": "ex:InternalResistance"
+  }
+}

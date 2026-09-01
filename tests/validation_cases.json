@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "id": "case_terminal_count",
+      "input": { "type": "Resistor", "terminalCount": 1 },
+      "expected": "valid"
+    },
+    {
+      "id": "case_too_many_terminals",
+      "input": { "type": "Resistor", "terminalCount": 3 },
+      "expected": "invalid"
+    },
+    {
+      "id": "case_ammeter_series",
+      "input": { "type": "Ammeter", "connection": "series" },
+      "expected": "valid"
+    },
+    {
+      "id": "case_voltmeter_parallel",
+      "input": { "type": "Voltmeter", "connection": "parallel" },
+      "expected": "valid"
+    },
+    {
+      "id": "case_unit_required",
+      "input": { "type": "Voltage", "numericValue": 12 },
+      "expected": "invalid"
+    },
+    {
+      "id": "case_kvl_open_circuit",
+      "input": { "loopState": "open" },
+      "expected": "valid"
+    },
+    {
+      "id": "case_battery_two_terminals",
+      "input": { "type": "Battery", "terminalCount": 2 },
+      "expected": "valid"
+    },
+    {
+      "id": "case_quantity_dimension_required",
+      "input": { "type": "MagneticFlux", "numericValue": 0.02, "unit": "Wb" },
+      "expected": "valid"
+    },
+    {
+      "id": "case_evidence_confidence_range",
+      "input": { "type": "EvidenceEntity", "confidenceScore": 1.2 },
+      "expected": "invalid"
+    }
+  ]
+}

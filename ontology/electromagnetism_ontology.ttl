@@ -1,0 +1,360 @@
+@prefix : <https://example.org/executable-physics-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:PhysicsOntology a owl:Ontology ;
+  rdfs:label "Executable Physics Ontology"@en ;
+  rdfs:label "Ontology Vật lý có khả năng thực thi"@vi .
+
+### Core classes
+
+:PhysicsEntity a owl:Class .
+:ElectromagneticSystem a owl:Class ; rdfs:subClassOf :PhysicsEntity .
+:ElectrostaticSystem a owl:Class ; rdfs:subClassOf :ElectromagneticSystem .
+:DCCircuitSystem a owl:Class ; rdfs:subClassOf :ElectromagneticSystem .
+:MagneticSystem a owl:Class ; rdfs:subClassOf :ElectromagneticSystem .
+:ElectromagneticInductionSystem a owl:Class ; rdfs:subClassOf :ElectromagneticSystem .
+:ACCircuitSystem a owl:Class ; rdfs:subClassOf :ElectromagneticSystem .
+:LCOscillatorCircuit a owl:Class ; rdfs:subClassOf :ElectromagneticSystem .
+:ElectromagneticWaveSystem a owl:Class ; rdfs:subClassOf :ElectromagneticSystem .
+:Material a owl:Class ; rdfs:subClassOf :PhysicsEntity .
+:Conductor a owl:Class ; rdfs:subClassOf :Material .
+:Insulator a owl:Class ; rdfs:subClassOf :Material .
+:Semiconductor a owl:Class ; rdfs:subClassOf :Material .
+:FerromagneticMaterial a owl:Class ; rdfs:subClassOf :Material .
+:CircuitElement a owl:Class ; rdfs:subClassOf :PhysicsEntity .
+:PassiveComponent a owl:Class ; rdfs:subClassOf :CircuitElement .
+:ActiveComponent a owl:Class ; rdfs:subClassOf :CircuitElement .
+:MeasurementDevice a owl:Class ; rdfs:subClassOf :CircuitElement .
+:TopologicalEntity a owl:Class ; rdfs:subClassOf :PhysicsEntity .
+:Terminal a owl:Class ; rdfs:subClassOf :TopologicalEntity .
+:ElectricalNode a owl:Class ; rdfs:subClassOf :TopologicalEntity .
+:Branch a owl:Class ; rdfs:subClassOf :TopologicalEntity .
+:Loop a owl:Class ; rdfs:subClassOf :TopologicalEntity .
+:Junction a owl:Class ; rdfs:subClassOf :ElectricalNode .
+:Crossing a owl:Class ; rdfs:subClassOf :TopologicalEntity .
+:ConductingPath a owl:Class ; rdfs:subClassOf :TopologicalEntity .
+:OpenCircuit a owl:Class ; rdfs:subClassOf :TopologicalEntity .
+:ClosedCircuit a owl:Class ; rdfs:subClassOf :TopologicalEntity .
+:SeriesBranch a owl:Class ; rdfs:subClassOf :Branch .
+:ParallelBranch a owl:Class ; rdfs:subClassOf :Branch .
+:PhysicalQuantity a owl:Class ; rdfs:subClassOf :PhysicsEntity .
+:PhysicsLaw a owl:Class ; rdfs:subClassOf :PhysicsEntity .
+:EvidenceEntity a owl:Class ; rdfs:subClassOf :PhysicsEntity .
+:PhysicsProblem a owl:Class ; rdfs:subClassOf :PhysicsEntity .
+:GivenFact a owl:Class ; rdfs:subClassOf :PhysicsProblem .
+:TargetQuantity a owl:Class ; rdfs:subClassOf :PhysicsProblem .
+
+### Electrical and electromagnetic classes
+
+:Resistor a owl:Class ; rdfs:subClassOf :PassiveComponent .
+:Bulb a owl:Class ; rdfs:subClassOf :PassiveComponent .
+:Capacitor a owl:Class ; rdfs:subClassOf :PassiveComponent .
+:Inductor a owl:Class ; rdfs:subClassOf :PassiveComponent .
+:Wire a owl:Class ; rdfs:subClassOf :CircuitElement .
+:Battery a owl:Class ; rdfs:subClassOf :ActiveComponent .
+:Switch a owl:Class ; rdfs:subClassOf :CircuitElement .
+:Fuse a owl:Class ; rdfs:subClassOf :CircuitElement .
+:Rheostat a owl:Class ; rdfs:subClassOf :PassiveComponent .
+:Potentiometer a owl:Class ; rdfs:subClassOf :PassiveComponent .
+:Diode a owl:Class ; rdfs:subClassOf :CircuitElement .
+:LED a owl:Class ; rdfs:subClassOf :Diode .
+:LDR a owl:Class ; rdfs:subClassOf :PassiveComponent .
+:Thermistor a owl:Class ; rdfs:subClassOf :PassiveComponent .
+:Ammeter a owl:Class ; rdfs:subClassOf :MeasurementDevice .
+:Voltmeter a owl:Class ; rdfs:subClassOf :MeasurementDevice .
+:Coil a owl:Class ; rdfs:subClassOf :CircuitElement .
+:Solenoid a owl:Class ; rdfs:subClassOf :Coil .
+:Magnet a owl:Class ; rdfs:subClassOf :PhysicsEntity .
+:PermanentMagnet a owl:Class ; rdfs:subClassOf :Magnet .
+:Electromagnet a owl:Class ; rdfs:subClassOf :Magnet .
+:IronCore a owl:Class ; rdfs:subClassOf :Material .
+:Transformer a owl:Class ; rdfs:subClassOf :CircuitElement .
+:Generator a owl:Class ; rdfs:subClassOf :CircuitElement .
+:Motor a owl:Class ; rdfs:subClassOf :CircuitElement .
+:Galvanometer a owl:Class ; rdfs:subClassOf :MeasurementDevice .
+
+:Charge a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Force a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:ElectrostaticForce a owl:Class ; rdfs:subClassOf :Force .
+:MagneticForce a owl:Class ; rdfs:subClassOf :Force .
+:Work a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Heat a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Distance a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Length a owl:Class ; rdfs:subClassOf :Distance .
+:Time a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Velocity a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:ElectricPotential a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:PotentialDifference a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Voltage a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Current a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:CurrentDensity a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:DriftVelocity a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Resistance a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Resistivity a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Conductivity a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Power a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Energy a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:ElectricField a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:ElectricFieldStrength a owl:Class ; rdfs:subClassOf :ElectricField .
+:ElectricFlux a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Capacitance a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Permittivity a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:EMF a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:InternalResistance a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:MagneticField a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:MagneticFieldStrength a owl:Class ; rdfs:subClassOf :MagneticField .
+:MagneticFluxDensity a owl:Class ; rdfs:subClassOf :MagneticField .
+:MagneticFlux a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:MagneticPermeability a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Inductance a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Reactance a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Impedance a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:AngularFrequency a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:PhaseAngle a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:NumberOfTurns a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:PowerFactor a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:InducedEMF a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Frequency a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Phase a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Period a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:Wavelength a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+:WaveSpeed a owl:Class ; rdfs:subClassOf :PhysicalQuantity .
+
+:CoulombLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:ElectricFieldLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:ElectricPotentialLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:GaussLawElectric a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:CapacitanceLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:CapacitorSeriesLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:CapacitorParallelLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:OhmLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:JouleLenzLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:KCL a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:KVL a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:SeriesResistanceLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:ParallelResistanceLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:PowerLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:MagneticFieldOfCurrentLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:AmpereCircuitalLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:FaradayLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:LenzLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:SelfInductionLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:MutualInductionLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:LorentzForceLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:TransformerLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:ACImpedanceLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:ResonanceLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:ACPowerFactorLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:LCOscillatorLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+:EMWaveRelationLaw a owl:Class ; rdfs:subClassOf :PhysicsLaw .
+
+### Object properties
+
+:hasTerminal a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :Terminal .
+
+:connectedToNode a owl:ObjectProperty ;
+  rdfs:domain :Terminal ;
+  rdfs:range :ElectricalNode .
+
+:inSeriesWith a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :CircuitElement .
+
+:inParallelWith a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :CircuitElement .
+
+:hasCharge a owl:ObjectProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range :Charge .
+
+:hasPotentialDifference a owl:ObjectProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range :PotentialDifference .
+
+:hasCurrent a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :Current .
+
+:hasResistance a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :Resistance .
+
+:hasCapacitance a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :Capacitance .
+
+:hasInductance a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :Inductance .
+
+:hasElectricField a owl:ObjectProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range :ElectricField .
+
+:hasMagneticField a owl:ObjectProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range :MagneticField .
+
+:hasMagneticFlux a owl:ObjectProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range :MagneticFlux .
+
+:hasFrequency a owl:ObjectProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range :Frequency .
+
+:hasPeriod a owl:ObjectProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range :Period .
+
+:hasImpedance a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :Impedance .
+
+:hasReactance a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :Reactance .
+
+:hasMedium a owl:ObjectProperty ;
+  rdfs:domain :ElectromagneticSystem ;
+  rdfs:range :Material .
+
+:hasCore a owl:ObjectProperty ;
+  rdfs:domain :Transformer ;
+  rdfs:range :IronCore .
+
+:coupledTo a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :CircuitElement .
+
+:induces a owl:ObjectProperty ;
+  rdfs:domain :PhysicsLaw ;
+  rdfs:range :PhysicsEntity .
+
+:generates a owl:ObjectProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range :PhysicsEntity .
+
+:transformsTo a owl:ObjectProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range :PhysicsEntity .
+
+:measuresField a owl:ObjectProperty ;
+  rdfs:domain :MeasurementDevice ;
+  rdfs:range :PhysicalQuantity .
+
+:operatesOn a owl:ObjectProperty ;
+  rdfs:domain :PhysicsLaw ;
+  rdfs:range :PhysicsEntity .
+
+:requiresCircuitState a owl:ObjectProperty ;
+  rdfs:domain :PhysicsLaw ;
+  rdfs:range :TopologicalEntity .
+
+:belongsToBranch a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :Branch .
+
+:belongsToLoop a owl:ObjectProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range :Loop .
+
+:hasGivenValue a owl:ObjectProperty ;
+  rdfs:domain :PhysicsProblem ;
+  rdfs:range :PhysicalQuantity .
+
+:asksFor a owl:ObjectProperty ;
+  rdfs:domain :PhysicsProblem ;
+  rdfs:range :TargetQuantity .
+
+:measuresQuantity a owl:ObjectProperty ;
+  rdfs:domain :MeasurementDevice ;
+  rdfs:range :PhysicalQuantity .
+
+:supportedBy a owl:ObjectProperty ;
+  rdfs:domain :PhysicsProblem ;
+  rdfs:range :EvidenceEntity .
+
+:extractedFrom a owl:ObjectProperty ;
+  rdfs:domain :EvidenceEntity ;
+  rdfs:range :PhysicsEntity .
+
+:alignedWith a owl:ObjectProperty ;
+  rdfs:domain :EvidenceEntity ;
+  rdfs:range :PhysicsEntity .
+
+:usesLaw a owl:ObjectProperty ;
+  rdfs:domain :PhysicsProblem ;
+  rdfs:range :PhysicsLaw .
+
+### Data properties
+
+:canonicalLabel a owl:DatatypeProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range xsd:string .
+
+:symbol a owl:DatatypeProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range xsd:string .
+
+:numericValue a owl:DatatypeProperty ;
+  rdfs:domain :PhysicalQuantity ;
+  rdfs:range xsd:decimal .
+
+:unit a owl:DatatypeProperty ;
+  rdfs:domain :PhysicalQuantity ;
+  rdfs:range xsd:string .
+
+:siValue a owl:DatatypeProperty ;
+  rdfs:domain :PhysicalQuantity ;
+  rdfs:range xsd:decimal .
+
+:siUnit a owl:DatatypeProperty ;
+  rdfs:domain :PhysicalQuantity ;
+  rdfs:range xsd:string .
+
+:confidenceScore a owl:DatatypeProperty ;
+  rdfs:domain :EvidenceEntity ;
+  rdfs:range xsd:decimal .
+
+:dimension a owl:DatatypeProperty ;
+  rdfs:domain :PhysicalQuantity ;
+  rdfs:range xsd:string .
+
+:state a owl:DatatypeProperty ;
+  rdfs:domain :CircuitElement ;
+  rdfs:range xsd:string .
+
+:ruleId a owl:DatatypeProperty ;
+  rdfs:domain :PhysicsLaw ;
+  rdfs:range xsd:string .
+
+:sourceType a owl:DatatypeProperty ;
+  rdfs:domain :EvidenceEntity ;
+  rdfs:range xsd:string .
+
+:direction a owl:DatatypeProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range xsd:string .
+
+:polarity a owl:DatatypeProperty ;
+  rdfs:domain :PhysicsEntity ;
+  rdfs:range xsd:string .
+
+:phaseAngle a owl:DatatypeProperty ;
+  rdfs:domain :PhysicalQuantity ;
+  rdfs:range xsd:decimal .
+
+:materialType a owl:DatatypeProperty ;
+  rdfs:domain :Material ;
+  rdfs:range xsd:string .
+
+:coreType a owl:DatatypeProperty ;
+  rdfs:domain :IronCore ;
+  rdfs:range xsd:string .

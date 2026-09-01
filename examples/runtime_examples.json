@@ -1,0 +1,73 @@
+{
+  "examples": [
+    {
+      "id": "dc_series_01",
+      "domain": "dc_circuit",
+      "entities": [
+        { "id": "b1", "type": "Battery", "voltage": { "numericValue": 12, "unit": "V" } },
+        { "id": "r1", "type": "Resistor", "resistance": { "numericValue": 4, "unit": "ohm" } },
+        { "id": "r2", "type": "Resistor", "resistance": { "numericValue": 8, "unit": "ohm" } }
+      ],
+      "relations": [
+        { "subject": "r1", "predicate": "inSeriesWith", "object": "r2" }
+      ],
+      "query": { "target": "Current" },
+      "expectedLawChain": ["SER-001", "OHM-001"]
+    },
+    {
+      "id": "electrostatics_01",
+      "domain": "electrostatics",
+      "entities": [
+        { "id": "q1", "type": "Charge", "numericValue": 2e-6, "unit": "C" },
+        { "id": "q2", "type": "Charge", "numericValue": -3e-6, "unit": "C" },
+        { "id": "r", "type": "PhysicalQuantity", "numericValue": 0.2, "unit": "m" }
+      ],
+      "query": { "target": "ElectrostaticForce" },
+      "expectedLawChain": ["EST-001"]
+    },
+    {
+      "id": "magnetism_01",
+      "domain": "magnetism",
+      "entities": [
+        { "id": "i1", "type": "Current", "numericValue": 2, "unit": "A" },
+        { "id": "b1", "type": "MagneticFluxDensity", "numericValue": 0.5, "unit": "T" },
+        { "id": "l1", "type": "PhysicalQuantity", "numericValue": 0.1, "unit": "m" }
+      ],
+      "query": { "target": "MagneticForce" },
+      "expectedLawChain": ["MAG-001"]
+    },
+    {
+      "id": "induction_01",
+      "domain": "electromagnetic_induction",
+      "entities": [
+        { "id": "coil1", "type": "Coil" },
+        { "id": "phi1", "type": "MagneticFlux", "numericValue": 0.02, "unit": "Wb" },
+        { "id": "phi2", "type": "MagneticFlux", "numericValue": 0.05, "unit": "Wb" },
+        { "id": "dt", "type": "PhysicalQuantity", "numericValue": 0.1, "unit": "s" }
+      ],
+      "query": { "target": "InducedEMF" },
+      "expectedLawChain": ["FAR-001"]
+    },
+    {
+      "id": "ac_01",
+      "domain": "ac_circuit",
+      "entities": [
+        { "id": "r1", "type": "Resistor", "resistance": { "numericValue": 10, "unit": "ohm" } },
+        { "id": "l1", "type": "Inductor", "inductance": { "numericValue": 0.2, "unit": "H" } },
+        { "id": "c1", "type": "Capacitor", "capacitance": { "numericValue": 1e-6, "unit": "F" } }
+      ],
+      "query": { "target": "Impedance" },
+      "expectedLawChain": ["AC-002", "AC-003"]
+    },
+    {
+      "id": "wave_01",
+      "domain": "electromagnetic_waves",
+      "entities": [
+        { "id": "f1", "type": "Frequency", "numericValue": 1e8, "unit": "Hz" },
+        { "id": "w1", "type": "Wavelength", "numericValue": 3, "unit": "m" }
+      ],
+      "query": { "target": "WaveSpeed" },
+      "expectedLawChain": ["WAV-001"]
+    }
+  ]
+}
